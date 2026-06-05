@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Excel lock files
+~$*.xlsx
+
+# R session history
+.Rhistory
+.RData
+.Rapp.history

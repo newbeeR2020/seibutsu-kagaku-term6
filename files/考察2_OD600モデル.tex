@@ -1,0 +1,267 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{考察}\label{ux8003ux5bdf}
+
+\subsection{2）OD600
+測定結果を最もよく記述するモデルとそのような特性となる原因}\label{od600-ux6e2cux5b9aux7d50ux679cux3092ux6700ux3082ux3088ux304fux8a18ux8ff0ux3059ux308bux30e2ux30c7ux30ebux3068ux305dux306eux3088ux3046ux306aux7279ux6027ux3068ux306aux308bux539fux56e0}
+
+\subsubsection{2-1.
+単一指数モデルの不適合}\label{ux5358ux4e00ux6307ux6570ux30e2ux30c7ux30ebux306eux4e0dux9069ux5408}
+
+本実験では、OD600 の経時変化を指数減衰モデル（exponential decay
+model）で回帰し、その減衰初速度をリゾチーム活性の指標とした。短い観測窓（t
+= 0--120 s）では単一指数がおおむね当てはまるが、高濃度標準試料（0.4
+mg/mL、0.8 mg/mL）について長時間（最大 1500--1800
+s）測定した結果は、単一指数では全く記述できなかった。
+
+このことは、観測窓内（t = 0--120
+s）の段階ですでに認められる。各測定区間から実効速度定数（effective rate
+constant）
+
+\[k_\mathrm{eff}(t) = -\frac{\mathrm{d}\ln(OD)}{\mathrm{d}t}\]
+
+を求めると、単一指数であれば \(k_\mathrm{eff}\)
+は時間によらず一定であるはずだが、実測では時間とともに単調に低下した。0.8
+mg/mL では初期の約 0.047 s⁻¹ から終盤には 1〜2 桁低い値まで、0.4 mg/mL
+でも約 25
+倍にわたって低下した（図1d）。すなわち、減衰は一定の速度定数をもつ単一過程ではなく、\textbf{速い成分と遅い成分が混在した多時定数（multi-timescale）の過程}である。
+
+重要な点として、この逸脱は外挿のアーティファクト（extrapolation
+artifact）では説明できない。(i) 観測窓内ですでに \(k_\mathrm{eff}\)
+が低下していること、(ii) 全区間（0--1800
+s）を通して当てはめても単一指数が不適合であること、(iii)
+長時間測定から得た実測下限値でオフセット（漸近値
+\(OD_\infty\)）を固定して他濃度を当てても合わないこと、の三点は、問題が\textbf{パラメータの値ではなくモデルの関数形そのものの誤設定（model-form
+misspecification）}であることを示す。床値を正しく与えても曲率（curvature）が一致しないため、単一指数では原理的に記述できない。
+
+\subsubsection{2-2. モデル比較}\label{ux30e2ux30c7ux30ebux6bd4ux8f03}
+
+そこで、単一指数、二相指数（biexponential）、伸長指数（stretched
+exponential, Kohlrausch--Williams--Watts;
+KWW）の三モデルを、いずれもオフセット項 \(C\)
+を加えた形で非線形最小二乗回帰し、赤池情報量規準（Akaike information
+criterion; AIC）で比較した（表1）。
+
+\begin{itemize}
+\tightlist
+\item
+  単一指数：\(OD(t) = A\,e^{-kt} + C\)
+\item
+  二相指数：\(OD(t) = A\,e^{-k_1 t} + B\,e^{-k_2 t} + C\)
+\item
+  伸長指数（KWW）：\(OD(t) = A\,\exp\!\big[-(t/\tau)^{\beta}\big] + C\)
+\end{itemize}
+
+\textbf{表1. モデル比較（AIC; 値が小さいほど良い。下記 R スクリプトの
+\texttt{AIC()} による）}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+モデル & 0.4 mg/mL（二日目） & 0.8 mg/mL（四日目） \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+単一指数 + offset & −103.6 & −41.5 \\
+二相指数 + offset & \textbf{−205.6} & \textbf{−109.9} \\
+伸長指数 KWW + offset & \textbf{−213.9} & −107.4 \\
+\end{longtable}
+}
+
+単一指数は二例とも著しく劣り、二相指数で AIC が約 102、約 68
+改善した（残差二乗和 RSS でみると単一指数 5.4×10⁻²、二相指数 7.7×10⁻⁴
+と約 70 倍の改善, 0.8 mg/mL）。KWW も同等に良好で、二相指数と KWW
+のいずれを採っても単一指数を大きく上回る。なお AIC
+の絶対値は計算規約に依存するため、モデル間の差（ΔAIC）のみが意味をもつ。
+
+\subsubsection{2-3.
+最良モデルと推定パラメータ}\label{ux6700ux826fux30e2ux30c7ux30ebux3068ux63a8ux5b9aux30d1ux30e9ux30e1ux30fcux30bf}
+
+二相指数の推定値は、0.4 mg/mL で速い相 \(1/k_1 \approx 18\) s・遅い相
+\(1/k_2 \approx 183\) s、0.8 mg/mL で速い相 \(1/k_1 \approx 10\)
+s・遅い相 \(1/k_2 \approx 106\) s
+であり、二つの時定数が約一桁離れていた。オフセット \(C\) は初期値の約
+2--5 \%（\(C \approx 0.02\)--\(0.05\)）であった（ただし 0.4 mg/mL は
+1500 s でも微減が続いており、\(C\)
+の推定はモデル間でばらつくため精度は高くない）。
+
+KWW の伸長指数は両試料とも
+\textbf{\(\beta \approx 0.52\)}（\(\beta = 1\)
+が単一指数に相当）であった。\(\beta < 1\)
+は減衰速度定数が広い分布をもつことを意味し、本データが\textbf{速度定数の連続分布}で記述されることを端的に示す。片対数プロット
+\(\ln[(OD-C)/OD_0]\)
+が直線にならず上に凸（concave-up）になること（図1c）も同じ事実の別表現である。
+
+以上より、\textbf{OD600
+減衰を最もよく記述するモデルは二相指数（または伸長指数
+KWW）であり、単一指数は不適切}と結論する。
+
+\subsubsection{2-4.
+そのような特性となる原因}\label{ux305dux306eux3088ux3046ux306aux7279ux6027ux3068ux306aux308bux539fux56e0}
+
+\textbf{(a) 集団・基質の不均一性（heterogeneity）--- 主因.}
+\(\beta \approx 0.52\)
+と二相構造は、菌体集団に溶菌速度の分布が存在することを直接示す。接近しやすく架橋密度の低い壁をもつ単分散の菌から先に溶菌し（速い相）、凝集塊・高架橋で厚い壁・部分分解されて散乱のみ残す壁ゴースト（ghost）が遅れて溶菌する（遅い相）。最も難分解性の画分が非ゼロの床値を形成する。0.8
+mg/mL は速い相がより速く初期落ち込みも深いが、\(\beta\) も二相構造も 0.4
+mg/mL
+と同質であった。これは不均一性が酵素側ではなく\textbf{基質・集団側}に由来すること（酵素を過剰にしても分布形は変わらない）と整合する。Micrococcus
+細胞懸濁という不溶性・粒子状基質に対する反応は本質的に不均一系（heterogeneous/interfacial
+kinetics）であり、「OD
+に対する一次反応」という前提に機構的根拠はもともと無い。
+
+\textbf{(b) 散乱の非線形性（nonlinear light scattering）--- 修飾要因.}
+OD600 は吸収ではなく散乱（Mie
+散乱領域）の見かけ吸光度であり、濁度は粒子数だけでなくサイズに強く非線形に依存する。OD
+が菌体数に比例的とみなせるのは概ね \(OD \lesssim 0.1\)
+の低密度域に限られ、それより高密度では比例関係が崩れる（Koch, 1961;
+Stevenson et al., 2016）。したがって高 OD の初期と低 OD の後期では「菌 1
+個あたりの OD
+感度」が異なり、また溶菌で粒径分布が小断片側へ移ると残存質量あたりの濁度も低下する。これらが見かけの減速を上乗せするが、不均一性ほど支配的ではない。
+
+\textbf{(c) 難分解性画分による床値（refractory floor）.}
+死菌・凝集体・部分分解されたペプチドグリカン断片は散乱を残すが分解されにくく、\(OD_\infty > 0\)（初期の約
+2--5 \%）を与える。0.8 mg/mL で 1200 s 以降 OD
+がほぼ平坦化したことはこの直接的証拠である。
+
+\textbf{(d) 副次的・推測的要因.}
+可溶化したオリゴ糖生成物による軽度の生成物阻害（product inhibition;
+リゾチームのサブサイト結合が知られる, Chipman \& Sharon,
+1969）や、塩基性リゾチーム（pI ≈ 11）の負電荷を帯びた debris
+への吸着が、後期の減速を深める可能性がある。ただし寄与は小さく、本データだけでは分離できないため、定量的扱いは研究途上のものとする。
+
+\subsubsection{2-5.
+単一細胞の溶菌時間との関係}\label{ux5358ux4e00ux7d30ux80deux306eux6eb6ux83ccux6642ux9593ux3068ux306eux95a2ux4fc2}
+
+バルク曲線が床値に達するまでの時間（0.8 mg/mL で約 1200--1800 s、0.4
+mg/mL では 1500 s でも未到達）は、\textbf{集団としての時間}であって 1
+個の細胞の溶菌時間ではない。バルクの強い減速と速度定数分布は、各細胞が溶菌を「いつ始めるか」のばらつき（asynchronous
+onset）と難分解性テールを反映したものである。
+
+1
+個の細胞の溶菌（散乱が実質ゼロに落ちる事象）は、はるかに速いと推定される。本データから言える上限は、最も急な初期傾きと「全細胞が同期して一様に溶ける」最悪仮定から
+\(OD_0 / (\text{初期傾き}) \approx 27\) s（0.8 mg/mL）・\(40\) s（0.4
+mg/mL）であり、実際には非同期であるため単一事件はこれより速い。さらに測定間隔が
+10 s であるため、単一細胞の崩壊はそもそも分解能以下で捉えられていない。
+
+物理的には、壁が十分弱まった後の膜の膨隆・破裂は \textasciitilde1 µm
+の細胞では水流入律速で速い。大腸菌では壁分解後の膜の膨隆（bulging）が特徴時間
+\textasciitilde1 s、続く膨潤（swelling）が \textasciitilde100 s
+という時間スケールの分離が報告されている（Wong \& Amir,
+2019）。系は異なる（大腸菌・β-ラクタム vs
+\emph{Micrococcus}・リゾチーム）ため外挿には注意を要するが、この「\textasciitilde100
+s の膨潤相」は本データの遅い相 \(1/k_2 \approx 100\)--\(180\) s
+と近く、破裂事象そのものは \textasciitilde1 s 級という描像と整合する。
+
+したがって、\textbf{1
+個の細菌の吸光度寄与が実質ゼロまで落ちる時間は、おおむね 1
+秒程度（長く見積もっても 10 s
+未満で本実験の時間分解能以下）}と推定される。律速かつばらつく「壁の酵素的弱化」がバルクの分布を作り、最後の破裂・散乱消失は一瞬で起こる、というのが整合的な解釈である。
+
+\subsubsection{2-6.
+アッセイおよび解析への含意}\label{ux30a2ux30c3ux30bbux30a4ux304aux3088ux3073ux89e3ux6790ux3078ux306eux542bux610f}
+
+以上から、OD600
+減衰の全曲線を単一指数で記述することは原理的に不適切であり、活性の指標としては、(i)
+真に線形な初期区間のみを用いた初速度（initial linear
+rate）または最大下降速度、を採るのが頑健である（Shugar,
+1952）。全曲線を記述する必要がある場合は、二相指数または伸長指数（KWW）を用い、採用モデルを明記すべきである。本実験で検量線を狭い濃度域に限って作成したことも、この非線形性を避けるうえで妥当な選択であったといえる。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{参考文献}\label{ux53c2ux8003ux6587ux732e}
+
+Chipman, D. M., \& Sharon, N. (1969). Mechanism of lysozyme action.
+\emph{Science, 165}(3892), 454--465.
+https://doi.org/10.1126/science.165.3892.454
+
+Koch, A. L. (1961). Some calculations on the turbidity of mitochondria
+and bacteria. \emph{Biochimica et Biophysica Acta, 51}(3), 429--441.
+https://doi.org/10.1016/0006-3002(61)90599-6
+
+Primo, E. D., Otero, L. H., Ruiz, F., Klinke, S., \& Giordano, W.
+(2018). The disruptive effect of lysozyme on the bacterial cell wall
+explored by an in-silico structural outlook. \emph{Biochemistry and
+Molecular Biology Education, 46}(1), 83--90.
+https://doi.org/10.1002/bmb.21092
+
+Shugar, D. (1952). The measurement of lysozyme activity and the
+ultra-violet inactivation of lysozyme. \emph{Biochimica et Biophysica
+Acta, 8}(3), 302--309. https://doi.org/10.1016/0006-3002(52)90045-0
+
+Stevenson, K., McVey, A. F., Clark, I. B. N., Swain, P. S., \& Pilizota,
+T. (2016). General calibration of microbial growth in microplate
+readers. \emph{Scientific Reports, 6}, 38828.
+https://doi.org/10.1038/srep38828
+
+Wong, F., \& Amir, A. (2019). Mechanics and dynamics of bacterial cell
+lysis. \emph{Biophysical Journal, 116}(12), 2378--2389.
+https://doi.org/10.1016/j.bpj.2019.04.040
+
+\end{document}
